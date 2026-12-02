@@ -1,0 +1,237 @@
+/* ==========================================================================
+   TOUCH OPTIMIZATION & DESKTOP DEFAULTS FOR MOBILE ELEMENTS
+   ========================================================================== */
+button,
+[role="button"],
+[data-action],
+textarea,
+input {
+    touch-action: manipulation;
+}
+
+/* Hidden on desktop (> 768px) to preserve exact desktop layout */
+#mobile-dpad,
+.mobile-nav-btn {
+    display: none;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE LAYOUT (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #terminal {
+        height: auto;
+        min-height: 100vh;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    /* Header & Horizontally Scrollable Navigation Tabs */
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+
+    header h1 {
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+    #header-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    #header-status > span,
+    #header-status > button {
+        flex: 0 0 auto;
+    }
+
+    .mobile-nav-btn {
+        display: inline-block;
+        width: auto;
+        font-size: 0.95rem;
+        padding: 4px 10px;
+        margin: 0;
+    }
+
+    /* Single-Column Stacked Main Layout */
+    #main-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 12px;
+        overflow: visible;
+    }
+
+    /* Unwrap #panel-runner so #runner-stats sticks across the entire page */
+    #panel-runner {
+        display: contents;
+    }
+
+    #runner-stats-title {
+        display: none;
+    }
+
+    /* Sticky Core Status Bar (Bytes, RAM, HP, Heat, Neuro-Tokens) */
+    #runner-stats {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        order: 1;
+        background-color: rgba(5, 5, 5, 0.96);
+        border: 1px solid var(--text-color);
+        padding: 8px 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 10px;
+        font-size: 0.82rem;
+    }
+
+    #runner-stats .stat-row {
+        margin: 0 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #runner-stats #heat-row {
+        grid-column: 1 / -1;
+    }
+
+    #panel-world {
+        order: 2;
+        grid-row: auto;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        overflow: visible;
+    }
+
+    #log-container {
+        order: 3;
+        grid-row: auto;
+        grid-column: 1 / -1;
+        height: 140px;
+    }
+
+    #runner-secondary {
+        order: 4;
+        border: 1px solid var(--text-dim);
+        padding: 12px;
+        background-color: rgba(0, 255, 0, 0.05);
+    }
+
+    /* Fluid ASCII Grids (Combat, Vigilance Breaker & Network Map) */
+    #combat-grid,
+    #ui-combat-canvas,
+    #frequency-canvas {
+        font-size: clamp(10px, 3.2vw, 16px);
+        line-height: 1.15;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    #ui-map-canvas {
+        font-size: clamp(10px, 3vw, 14px);
+        line-height: 1.15;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Virtual Touch Controls: 3x3 Mobile D-Pad (56x56px buttons) */
+    #combat-controls {
+        display: none !important;
+    }
+
+    #mobile-dpad {
+        display: grid;
+        grid-template-columns: repeat(3, 56px);
+        grid-template-rows: repeat(3, 56px);
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        margin: 12px auto;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    #mobile-dpad .dpad-btn {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        min-height: 56px;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        font-weight: bold;
+        border-width: 2px;
+    }
+
+    #mobile-dpad .dpad-action {
+        border-color: #0ff;
+        color: #0ff;
+        text-shadow: 0 0 6px #0ff;
+    }
+
+    #mobile-dpad .dpad-btn:active {
+        background-color: var(--text-color);
+        color: var(--bg-color);
+    }
+
+    /* Vigilance Breaker Full-Width Zero-Lag Touch Button */
+    #btn-vig-sync {
+        width: 100% !important;
+        min-height: 56px;
+        box-sizing: border-box;
+        font-size: 1.15rem !important;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    /* Responsive Modals (95vw x 85vh with smooth vertical scroll) */
+    .modal-content,
+    #help-modal .modal-content,
+    #save-modal .modal-content,
+    #char-creation .modal-content,
+    #truth-modal .modal-content {
+        width: 95vw !important;
+        max-width: 95vw !important;
+        max-height: 85vh !important;
+        padding: 16px !important;
+        box-sizing: border-box;
+        overflow-y: auto !important;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .class-options {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .class-options button {
+        padding: 14px;
+    }
+}
