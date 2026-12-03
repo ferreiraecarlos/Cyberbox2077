@@ -21,6 +21,15 @@ Por ser uma aplicação web estática, não há instalação.
    ```bash
    python3 -m http.server 8000
 
+🛠️ Stack Tecnológico
+DOM & UI: HTML5, CSS3 responsivo (base.css e mobile.css) e manipulação direta via Vanilla JS.
+
+Arquitetura: ES Modules nativos (index.html, css/ e js/).
+
+Game Loop: Utiliza requestAnimationFrame para o ciclo principal e setInterval para os subsistemas atmosféricos.
+
+Estado e Persistência: Gerenciamento de estado customizado persistido via Window.localStorage, com cálculo de progresso offline e exportação/importação UTF-8 em Base64.
+
 
 observação: construido 97% com I.A, uma brincadeira/jogo para aprender a usar I.A e testar meus conhecimentos.
 Se você quiser contribuir com um café ou sugestões☕ -> Chave Pix aleatória: 54e28237-2c98-477a-88c7-a71589b0ee4f
